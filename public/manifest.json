@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "HibiTab2 - 放置タブ自動整理 & 日報管理",
+  "version": "1.0.0",
+  "description": "一定時間触っていない放置タブを自動アーカイブして閉じ、毎日の閲覧履歴を Markdown 日報として Google ドライブに保存します。",
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms",
+    "identity",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://www.googleapis.com/*",
+    "http://localhost:11434/*",
+    "http://127.0.0.1:11434/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "HibiTab2 - タブ整理 & 日報",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "oauth2": {
+    "client_id": "500878516924-6tumj8b4v7fn4g3nivulj3op0aitu1pv.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/drive.file"
+    ]
+  }
+}
