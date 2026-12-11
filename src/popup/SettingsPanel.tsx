@@ -231,36 +231,7 @@ export function SettingsPanel({
             <option value={360}>6 時間</option>
             <option value={1440}>24 時間</option>
           </select>
-          <div className="settings-field">
-          <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
-          <form onSubmit={handleAddVipDomain} className="settings-inline-form">
-            <input
-              type="text"
-              className="settings-control"
-              placeholder="例: docs.google.com"
-              value={vipDomainInput}
-              onChange={(e) => setVipDomainInput(e.target.value)}
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn btn-secondary">
-              <Plus size={13} />
-              追加
-            </button>
-          </form>
-          {settings.vipDomains.length > 0 && (
-            <div className="settings-tags">
-              {settings.vipDomains.map((d) => (
-                <span key={d} className="badge badge-accent">
-                  {d}
-                  <button onClick={() => handleRemoveVipDomain(d)} title="削除">
-                    <Trash2 size={11} />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
         </div>
-      </div>
 
         <label className="settings-check">
           <input
@@ -333,67 +304,10 @@ export function SettingsPanel({
                   </button>
                 </span>
               ))}
-              <div className="settings-field">
-          <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
-          <form onSubmit={handleAddVipDomain} className="settings-inline-form">
-            <input
-              type="text"
-              className="settings-control"
-              placeholder="例: docs.google.com"
-              value={vipDomainInput}
-              onChange={(e) => setVipDomainInput(e.target.value)}
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn btn-secondary">
-              <Plus size={13} />
-              追加
-            </button>
-          </form>
-          {settings.vipDomains.length > 0 && (
-            <div className="settings-tags">
-              {settings.vipDomains.map((d) => (
-                <span key={d} className="badge badge-accent">
-                  {d}
-                  <button onClick={() => handleRemoveVipDomain(d)} title="削除">
-                    <Trash2 size={11} />
-                  </button>
-                </span>
-              ))}
             </div>
           )}
         </div>
-      </div>
-          )}
-          <div className="settings-field">
-          <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
-          <form onSubmit={handleAddVipDomain} className="settings-inline-form">
-            <input
-              type="text"
-              className="settings-control"
-              placeholder="例: docs.google.com"
-              value={vipDomainInput}
-              onChange={(e) => setVipDomainInput(e.target.value)}
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn btn-secondary">
-              <Plus size={13} />
-              追加
-            </button>
-          </form>
-          {settings.vipDomains.length > 0 && (
-            <div className="settings-tags">
-              {settings.vipDomains.map((d) => (
-                <span key={d} className="badge badge-accent">
-                  {d}
-                  <button onClick={() => handleRemoveVipDomain(d)} title="削除">
-                    <Trash2 size={11} />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
+
         <div className="settings-field">
           <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
           <form onSubmit={handleAddVipDomain} className="settings-inline-form">
@@ -434,71 +348,13 @@ export function SettingsPanel({
           ) : (
             <StatusBadge variant="muted" label="未接続" />
           )}
-          <div className="settings-field">
-          <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
-          <form onSubmit={handleAddVipDomain} className="settings-inline-form">
-            <input
-              type="text"
-              className="settings-control"
-              placeholder="例: docs.google.com"
-              value={vipDomainInput}
-              onChange={(e) => setVipDomainInput(e.target.value)}
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn btn-secondary">
-              <Plus size={13} />
-              追加
-            </button>
-          </form>
-          {settings.vipDomains.length > 0 && (
-            <div className="settings-tags">
-              {settings.vipDomains.map((d) => (
-                <span key={d} className="badge badge-accent">
-                  {d}
-                  <button onClick={() => handleRemoveVipDomain(d)} title="削除">
-                    <Trash2 size={11} />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
         </div>
-      </div>
 
         {!oauthReady && (
           <div className="settings-warn">
             OAuth クライアント ID が未設定です。README.md の手順で{' '}
             <code>public/manifest.json</code> に設定してください。
-            <div className="settings-field">
-          <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
-          <form onSubmit={handleAddVipDomain} className="settings-inline-form">
-            <input
-              type="text"
-              className="settings-control"
-              placeholder="例: docs.google.com"
-              value={vipDomainInput}
-              onChange={(e) => setVipDomainInput(e.target.value)}
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn btn-secondary">
-              <Plus size={13} />
-              追加
-            </button>
-          </form>
-          {settings.vipDomains.length > 0 && (
-            <div className="settings-tags">
-              {settings.vipDomains.map((d) => (
-                <span key={d} className="badge badge-accent">
-                  {d}
-                  <button onClick={() => handleRemoveVipDomain(d)} title="削除">
-                    <Trash2 size={11} />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
+          </div>
         )}
 
         <div className="settings-actions">
@@ -521,36 +377,7 @@ export function SettingsPanel({
               Google アカウントで接続
             </button>
           )}
-          <div className="settings-field">
-          <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
-          <form onSubmit={handleAddVipDomain} className="settings-inline-form">
-            <input
-              type="text"
-              className="settings-control"
-              placeholder="例: docs.google.com"
-              value={vipDomainInput}
-              onChange={(e) => setVipDomainInput(e.target.value)}
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn btn-secondary">
-              <Plus size={13} />
-              追加
-            </button>
-          </form>
-          {settings.vipDomains.length > 0 && (
-            <div className="settings-tags">
-              {settings.vipDomains.map((d) => (
-                <span key={d} className="badge badge-accent">
-                  {d}
-                  <button onClick={() => handleRemoveVipDomain(d)} title="削除">
-                    <Trash2 size={11} />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
         </div>
-      </div>
 
         {lastFullSyncAt && (
           <div className="settings-sub">最終同期: {formatDateTime(lastFullSyncAt)}</div>
@@ -569,36 +396,7 @@ export function SettingsPanel({
             }}
             placeholder="未設定（同期時に選択または新規登録）"
           />
-          <div className="settings-field">
-          <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
-          <form onSubmit={handleAddVipDomain} className="settings-inline-form">
-            <input
-              type="text"
-              className="settings-control"
-              placeholder="例: docs.google.com"
-              value={vipDomainInput}
-              onChange={(e) => setVipDomainInput(e.target.value)}
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn btn-secondary">
-              <Plus size={13} />
-              追加
-            </button>
-          </form>
-          {settings.vipDomains.length > 0 && (
-            <div className="settings-tags">
-              {settings.vipDomains.map((d) => (
-                <span key={d} className="badge badge-accent">
-                  {d}
-                  <button onClick={() => handleRemoveVipDomain(d)} title="削除">
-                    <Trash2 size={11} />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
         </div>
-      </div>
 
         <div className="settings-field">
           <span className="settings-sub">保存先フォルダ名</span>
@@ -608,36 +406,7 @@ export function SettingsPanel({
             value={settings.driveFolderName}
             onChange={(e) => onUpdateSettings({ driveFolderName: e.target.value })}
           />
-          <div className="settings-field">
-          <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
-          <form onSubmit={handleAddVipDomain} className="settings-inline-form">
-            <input
-              type="text"
-              className="settings-control"
-              placeholder="例: docs.google.com"
-              value={vipDomainInput}
-              onChange={(e) => setVipDomainInput(e.target.value)}
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn btn-secondary">
-              <Plus size={13} />
-              追加
-            </button>
-          </form>
-          {settings.vipDomains.length > 0 && (
-            <div className="settings-tags">
-              {settings.vipDomains.map((d) => (
-                <span key={d} className="badge badge-accent">
-                  {d}
-                  <button onClick={() => handleRemoveVipDomain(d)} title="削除">
-                    <Trash2 size={11} />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
         </div>
-      </div>
 
         <label className="settings-check">
           <input
@@ -666,36 +435,7 @@ export function SettingsPanel({
               <option value={30}>30 分ごと</option>
               <option value={60}>60 分ごと</option>
             </select>
-            <div className="settings-field">
-          <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
-          <form onSubmit={handleAddVipDomain} className="settings-inline-form">
-            <input
-              type="text"
-              className="settings-control"
-              placeholder="例: docs.google.com"
-              value={vipDomainInput}
-              onChange={(e) => setVipDomainInput(e.target.value)}
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn btn-secondary">
-              <Plus size={13} />
-              追加
-            </button>
-          </form>
-          {settings.vipDomains.length > 0 && (
-            <div className="settings-tags">
-              {settings.vipDomains.map((d) => (
-                <span key={d} className="badge badge-accent">
-                  {d}
-                  <button onClick={() => handleRemoveVipDomain(d)} title="削除">
-                    <Trash2 size={11} />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
+          </div>
         )}
 
         <label className="settings-check">
@@ -727,66 +467,8 @@ export function SettingsPanel({
                 <Play size={12} />
                 {runningAutoReport ? '作成・保存中...' : '今すぐテスト実行'}
               </button>
-              <div className="settings-field">
-          <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
-          <form onSubmit={handleAddVipDomain} className="settings-inline-form">
-            <input
-              type="text"
-              className="settings-control"
-              placeholder="例: docs.google.com"
-              value={vipDomainInput}
-              onChange={(e) => setVipDomainInput(e.target.value)}
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn btn-secondary">
-              <Plus size={13} />
-              追加
-            </button>
-          </form>
-          {settings.vipDomains.length > 0 && (
-            <div className="settings-tags">
-              {settings.vipDomains.map((d) => (
-                <span key={d} className="badge badge-accent">
-                  {d}
-                  <button onClick={() => handleRemoveVipDomain(d)} title="削除">
-                    <Trash2 size={11} />
-                  </button>
-                </span>
-              ))}
             </div>
-          )}
-        </div>
-      </div>
-            <div className="settings-field">
-          <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
-          <form onSubmit={handleAddVipDomain} className="settings-inline-form">
-            <input
-              type="text"
-              className="settings-control"
-              placeholder="例: docs.google.com"
-              value={vipDomainInput}
-              onChange={(e) => setVipDomainInput(e.target.value)}
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn btn-secondary">
-              <Plus size={13} />
-              追加
-            </button>
-          </form>
-          {settings.vipDomains.length > 0 && (
-            <div className="settings-tags">
-              {settings.vipDomains.map((d) => (
-                <span key={d} className="badge badge-accent">
-                  {d}
-                  <button onClick={() => handleRemoveVipDomain(d)} title="削除">
-                    <Trash2 size={11} />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
+          </div>
         )}
 
         <label className="settings-check">
@@ -806,35 +488,6 @@ export function SettingsPanel({
           />
           <span>日報を PC ごとに別ファイルで保存する (日付_PC名.md)</span>
         </label>
-        <div className="settings-field">
-          <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
-          <form onSubmit={handleAddVipDomain} className="settings-inline-form">
-            <input
-              type="text"
-              className="settings-control"
-              placeholder="例: docs.google.com"
-              value={vipDomainInput}
-              onChange={(e) => setVipDomainInput(e.target.value)}
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn btn-secondary">
-              <Plus size={13} />
-              追加
-            </button>
-          </form>
-          {settings.vipDomains.length > 0 && (
-            <div className="settings-tags">
-              {settings.vipDomains.map((d) => (
-                <span key={d} className="badge badge-accent">
-                  {d}
-                  <button onClick={() => handleRemoveVipDomain(d)} title="削除">
-                    <Trash2 size={11} />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
       </div>
 
       {/* Ollama ローカル LLM 設定 */}
@@ -861,66 +514,8 @@ export function SettingsPanel({
               <RefreshCw size={12} className={loadingModels ? 'spin' : ''} />
               モデル取得
             </button>
-            <div className="settings-field">
-          <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
-          <form onSubmit={handleAddVipDomain} className="settings-inline-form">
-            <input
-              type="text"
-              className="settings-control"
-              placeholder="例: docs.google.com"
-              value={vipDomainInput}
-              onChange={(e) => setVipDomainInput(e.target.value)}
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn btn-secondary">
-              <Plus size={13} />
-              追加
-            </button>
-          </form>
-          {settings.vipDomains.length > 0 && (
-            <div className="settings-tags">
-              {settings.vipDomains.map((d) => (
-                <span key={d} className="badge badge-accent">
-                  {d}
-                  <button onClick={() => handleRemoveVipDomain(d)} title="削除">
-                    <Trash2 size={11} />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
+          </div>
         </div>
-      </div>
-          <div className="settings-field">
-          <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
-          <form onSubmit={handleAddVipDomain} className="settings-inline-form">
-            <input
-              type="text"
-              className="settings-control"
-              placeholder="例: docs.google.com"
-              value={vipDomainInput}
-              onChange={(e) => setVipDomainInput(e.target.value)}
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn btn-secondary">
-              <Plus size={13} />
-              追加
-            </button>
-          </form>
-          {settings.vipDomains.length > 0 && (
-            <div className="settings-tags">
-              {settings.vipDomains.map((d) => (
-                <span key={d} className="badge badge-accent">
-                  {d}
-                  <button onClick={() => handleRemoveVipDomain(d)} title="削除">
-                    <Trash2 size={11} />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
 
         <div className="settings-field">
           <span className="settings-sub">使用モデル</span>
@@ -948,97 +543,10 @@ export function SettingsPanel({
               placeholder="例: llama3.2, gemma2, qwen2.5（「モデル取得」で選択可）"
             />
           )}
-          <div className="settings-field">
-          <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
-          <form onSubmit={handleAddVipDomain} className="settings-inline-form">
-            <input
-              type="text"
-              className="settings-control"
-              placeholder="例: docs.google.com"
-              value={vipDomainInput}
-              onChange={(e) => setVipDomainInput(e.target.value)}
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn btn-secondary">
-              <Plus size={13} />
-              追加
-            </button>
-          </form>
-          {settings.vipDomains.length > 0 && (
-            <div className="settings-tags">
-              {settings.vipDomains.map((d) => (
-                <span key={d} className="badge badge-accent">
-                  {d}
-                  <button onClick={() => handleRemoveVipDomain(d)} title="削除">
-                    <Trash2 size={11} />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
         </div>
-      </div>
 
         <div className="settings-sub">
           ※ 403 エラーが出る場合は環境変数 <code>OLLAMA_ORIGINS=*</code> を設定して Ollama を再起動してください。
-          <div className="settings-field">
-          <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
-          <form onSubmit={handleAddVipDomain} className="settings-inline-form">
-            <input
-              type="text"
-              className="settings-control"
-              placeholder="例: docs.google.com"
-              value={vipDomainInput}
-              onChange={(e) => setVipDomainInput(e.target.value)}
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn btn-secondary">
-              <Plus size={13} />
-              追加
-            </button>
-          </form>
-          {settings.vipDomains.length > 0 && (
-            <div className="settings-tags">
-              {settings.vipDomains.map((d) => (
-                <span key={d} className="badge badge-accent">
-                  {d}
-                  <button onClick={() => handleRemoveVipDomain(d)} title="削除">
-                    <Trash2 size={11} />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-        <div className="settings-field">
-          <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
-          <form onSubmit={handleAddVipDomain} className="settings-inline-form">
-            <input
-              type="text"
-              className="settings-control"
-              placeholder="例: docs.google.com"
-              value={vipDomainInput}
-              onChange={(e) => setVipDomainInput(e.target.value)}
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn btn-secondary">
-              <Plus size={13} />
-              追加
-            </button>
-          </form>
-          {settings.vipDomains.length > 0 && (
-            <div className="settings-tags">
-              {settings.vipDomains.map((d) => (
-                <span key={d} className="badge badge-accent">
-                  {d}
-                  <button onClick={() => handleRemoveVipDomain(d)} title="削除">
-                    <Trash2 size={11} />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
         </div>
       </div>
 
@@ -1059,36 +567,7 @@ export function SettingsPanel({
             <option value="light">ライト</option>
             <option value="dark">ダーク</option>
           </select>
-          <div className="settings-field">
-          <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
-          <form onSubmit={handleAddVipDomain} className="settings-inline-form">
-            <input
-              type="text"
-              className="settings-control"
-              placeholder="例: docs.google.com"
-              value={vipDomainInput}
-              onChange={(e) => setVipDomainInput(e.target.value)}
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn btn-secondary">
-              <Plus size={13} />
-              追加
-            </button>
-          </form>
-          {settings.vipDomains.length > 0 && (
-            <div className="settings-tags">
-              {settings.vipDomains.map((d) => (
-                <span key={d} className="badge badge-accent">
-                  {d}
-                  <button onClick={() => handleRemoveVipDomain(d)} title="削除">
-                    <Trash2 size={11} />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
         </div>
-      </div>
 
         <div className="settings-actions">
           <button className="btn btn-secondary" onClick={() => void handleExport()}>
@@ -1109,64 +588,6 @@ export function SettingsPanel({
             style={{ display: 'none' }}
             onChange={(e) => void handleImport(e)}
           />
-          <div className="settings-field">
-          <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
-          <form onSubmit={handleAddVipDomain} className="settings-inline-form">
-            <input
-              type="text"
-              className="settings-control"
-              placeholder="例: docs.google.com"
-              value={vipDomainInput}
-              onChange={(e) => setVipDomainInput(e.target.value)}
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn btn-secondary">
-              <Plus size={13} />
-              追加
-            </button>
-          </form>
-          {settings.vipDomains.length > 0 && (
-            <div className="settings-tags">
-              {settings.vipDomains.map((d) => (
-                <span key={d} className="badge badge-accent">
-                  {d}
-                  <button onClick={() => handleRemoveVipDomain(d)} title="削除">
-                    <Trash2 size={11} />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-        <div className="settings-field">
-          <span className="settings-sub">VIP ドメイン（アーカイブ時に VIP フォルダへ分類）</span>
-          <form onSubmit={handleAddVipDomain} className="settings-inline-form">
-            <input
-              type="text"
-              className="settings-control"
-              placeholder="例: docs.google.com"
-              value={vipDomainInput}
-              onChange={(e) => setVipDomainInput(e.target.value)}
-              style={{ flex: 1 }}
-            />
-            <button type="submit" className="btn btn-secondary">
-              <Plus size={13} />
-              追加
-            </button>
-          </form>
-          {settings.vipDomains.length > 0 && (
-            <div className="settings-tags">
-              {settings.vipDomains.map((d) => (
-                <span key={d} className="badge badge-accent">
-                  {d}
-                  <button onClick={() => handleRemoveVipDomain(d)} title="削除">
-                    <Trash2 size={11} />
-                  </button>
-                </span>
-              ))}
-            </div>
-          )}
         </div>
       </div>
     </div>
