@@ -32,6 +32,8 @@ export const DEFAULT_SETTINGS: ExtensionSettings = {
   ollamaModel: '',
   vipDomains: [],
   reportSeparateByDevice: false,
+  useCalendarAutoSyncTime: false,
+  calendarOffsetMinutes: 20,
 };
 
 const STORAGE_KEYS = {

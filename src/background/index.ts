@@ -1,4 +1,5 @@
 import { isDriveSyncInProgress, syncAllDataWithDrive } from '../services/driveSync';
+import { fetchTodayCalendarSyncTime } from '../services/googleCalendar';
 import { checkDriveConnection, uploadDailyReportToDrive } from '../services/googleDrive';
 import { fetchOllamaModels, generateReflectionWithOllama } from '../services/ollama';
 import {
@@ -267,6 +268,14 @@ async function handleMessage(message: BackgroundMessage): Promise<unknown> {
         await syncAllDataWithDrive(false).catch(() => undefined);
       }
       return finalLog;
+    }
+
+    case 'GET_CALENDAR_SYNC_TIME': {
+      const settings = await getSettings();
+      return fetchTodayCalendarSyncTime(
+        settings.calendarOffsetMinutes,
+        message.interactive ?? true
+      );
     }
 
     case 'SYNC_DAILY_REPORT': {

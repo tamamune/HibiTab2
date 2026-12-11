@@ -1,4 +1,4 @@
-import { Download, Play, Plus, RefreshCw, Trash2, Upload } from 'lucide-react';
+import { Calendar, Download, Play, Plus, RefreshCw, Trash2, Upload } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { StatusBadge } from '../components/StatusBadge';
 import {
@@ -13,7 +13,12 @@ import {
   importAllData,
   updateDeviceMeta,
 } from '../storage/storage';
-import type { BackgroundMessage, BackgroundResponse, ExtensionSettings } from '../types';
+import type {
+  BackgroundMessage,
+  BackgroundResponse,
+  CalendarSyncSchedule,
+  ExtensionSettings,
+} from '../types';
 import { formatDateTime } from '../utils/date';
 
 interface SettingsPanelProps {
@@ -40,6 +45,8 @@ export function SettingsPanel({
   const [ollamaModels, setOllamaModels] = useState<string[]>([]);
   const [loadingModels, setLoadingModels] = useState(false);
   const [runningAutoReport, setRunningAutoReport] = useState(false);
+  const [calendarPreview, setCalendarPreview] = useState<string | null>(null);
+  const [checkingCalendar, setCheckingCalendar] = useState(false);
   const oauthReady = isOAuthConfigured();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -197,6 +204,39 @@ export function SettingsPanel({
       onToast(err instanceof Error ? err.message : 'テスト実行に失敗しました');
     } finally {
       setRunningAutoReport(false);
+    }
+  };
+
+  const handleCheckCalendar = async () => {
+    setCheckingCalendar(true);
+    try {
+      const schedule = await new Promise<CalendarSyncSchedule | null>((resolve, reject) => {
+        const msg: BackgroundMessage = { type: 'GET_CALENDAR_SYNC_TIME', interactive: true };
+        chrome.runtime.sendMessage(msg, (res: BackgroundResponse<CalendarSyncSchedule | null>) => {
+          if (chrome.runtime.lastError) {
+            reject(new Error(chrome.runtime.lastError.message));
+            return;
+          }
+          if (!res?.ok) {
+            reject(new Error(res?.error || 'カレンダー取得に失敗しました'));
+            return;
+          }
+          resolve(res.data ?? null);
+        });
+      });
+      if (schedule) {
+        setCalendarPreview(
+          `予定「${schedule.eventTitle}」(〜${schedule.eventEndText}) → ${schedule.targetTimeText} に自動実行`
+        );
+      } else {
+        setCalendarPreview('今日の時間指定予定はありません（既定の自動保存時刻を使用）');
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'カレンダー取得に失敗しました';
+      setCalendarPreview(null);
+      onToast(msg);
+    } finally {
+      setCheckingCalendar(false);
     }
   };
 
@@ -448,27 +488,73 @@ export function SettingsPanel({
         </label>
 
         {settings.autoSyncDriveEnabled && (
-          <div className="settings-row">
-            <span className="settings-label">自動保存時刻</span>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <input
-                type="time"
-                className="settings-control"
-                value={settings.autoSyncTime}
-                onChange={(e) => onUpdateSettings({ autoSyncTime: e.target.value })}
-              />
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={() => void handleRunAutoReportNow()}
-                disabled={runningAutoReport}
-                title="今すぐ Ollama で振り返りメモを作成して Google ドライブに保存"
-              >
-                <Play size={12} />
-                {runningAutoReport ? '作成・保存中...' : '今すぐテスト実行'}
-              </button>
+          <>
+            <div className="settings-row">
+              <span className="settings-label">自動保存時刻</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <input
+                  type="time"
+                  className="settings-control"
+                  value={settings.autoSyncTime}
+                  onChange={(e) => onUpdateSettings({ autoSyncTime: e.target.value })}
+                />
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => void handleRunAutoReportNow()}
+                  disabled={runningAutoReport}
+                  title="今すぐ Ollama で振り返りメモを作成して Google ドライブに保存"
+                >
+                  <Play size={12} />
+                  {runningAutoReport ? '作成・保存中...' : '今すぐテスト実行'}
+                </button>
+              </div>
             </div>
-          </div>
+
+            <label className="settings-check">
+              <input
+                type="checkbox"
+                checked={settings.useCalendarAutoSyncTime}
+                onChange={(e) =>
+                  onUpdateSettings({ useCalendarAutoSyncTime: e.target.checked })
+                }
+              />
+              <span>Google カレンダーの最終予定終了に合わせる（終日予定は除外）</span>
+            </label>
+
+            {settings.useCalendarAutoSyncTime && (
+              <div className="settings-field" style={{ paddingLeft: 20 }}>
+                <div className="settings-row">
+                  <select
+                    className="settings-control"
+                    value={settings.calendarOffsetMinutes}
+                    onChange={(e) =>
+                      onUpdateSettings({ calendarOffsetMinutes: Number(e.target.value) })
+                    }
+                  >
+                    <option value={10}>終了 10 分前</option>
+                    <option value={15}>終了 15 分前</option>
+                    <option value={20}>終了 20 分前</option>
+                    <option value={30}>終了 30 分前</option>
+                    <option value={60}>終了 60 分前</option>
+                  </select>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => void handleCheckCalendar()}
+                    disabled={checkingCalendar}
+                  >
+                    <Calendar size={12} />
+                    {checkingCalendar ? '確認中...' : '今日の予定を確認'}
+                  </button>
+                </div>
+                {calendarPreview && <div className="settings-sub">{calendarPreview}</div>}
+                <div className="settings-sub">
+                  ※ 初回利用時は上の「連携解除」→「Google アカウントで接続」でカレンダー権限を許可してください。
+                </div>
+              </div>
+            )}
+          </>
         )}
 
         <label className="settings-check">

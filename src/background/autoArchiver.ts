@@ -1,4 +1,5 @@
 import { syncAllDataWithDrive } from '../services/driveSync';
+import { fetchTodayCalendarSyncTime } from '../services/googleCalendar';
 import { uploadDailyReportToDrive } from '../services/googleDrive';
 import { generateReflectionWithOllama } from '../services/ollama';
 import {
@@ -181,6 +182,10 @@ export async function runAutoArchiveCheck(): Promise<number> {
   return archivedCount;
 }
 
+let calendarScheduleCache:
+  | { date: string; fetchedAt: number; targetTimeMs: number | null; offsetMinutes: number }
+  | undefined;
+
 /**
  * 自動 Google ドライブ同期時刻を過ぎていて未同期であれば、非対話モードで当日日報を保存する。
  */
@@ -189,16 +194,54 @@ export async function checkAndRunAutoDriveSync(): Promise<void> {
   if (!settings.autoSyncDriveEnabled) return;
 
   const now = new Date();
-  const [targetHourStr, targetMinStr] = (settings.autoSyncTime || '23:00').split(':');
-  const targetHour = Number(targetHourStr);
-  const targetMin = Number(targetMinStr);
-  if (Number.isNaN(targetHour) || Number.isNaN(targetMin)) return;
-
-  const currentMinutes = now.getHours() * 60 + now.getMinutes();
-  const targetMinutes = targetHour * 60 + targetMin;
-  if (currentMinutes < targetMinutes) return;
-
   const today = getLocalDateKey(now.getTime());
+
+  let shouldRunNow = false;
+  if (settings.useCalendarAutoSyncTime) {
+    const nowMs = now.getTime();
+    const cacheValid =
+      calendarScheduleCache &&
+      calendarScheduleCache.date === today &&
+      calendarScheduleCache.offsetMinutes === settings.calendarOffsetMinutes &&
+      nowMs - calendarScheduleCache.fetchedAt < 15 * 60_000;
+
+    if (!cacheValid) {
+      try {
+        const schedule = await fetchTodayCalendarSyncTime(settings.calendarOffsetMinutes, false);
+        calendarScheduleCache = {
+          date: today,
+          fetchedAt: nowMs,
+          targetTimeMs: schedule?.targetTimeMs ?? null,
+          offsetMinutes: settings.calendarOffsetMinutes,
+        };
+      } catch {
+        calendarScheduleCache = {
+          date: today,
+          fetchedAt: nowMs,
+          targetTimeMs: null,
+          offsetMinutes: settings.calendarOffsetMinutes,
+        };
+      }
+    }
+
+    if (calendarScheduleCache?.targetTimeMs !== null && calendarScheduleCache?.targetTimeMs !== undefined) {
+      shouldRunNow = nowMs >= calendarScheduleCache.targetTimeMs;
+    }
+  }
+
+  if (!shouldRunNow && (!settings.useCalendarAutoSyncTime || calendarScheduleCache?.targetTimeMs === null)) {
+    const [targetHourStr, targetMinStr] = (settings.autoSyncTime || '23:00').split(':');
+    const targetHour = Number(targetHourStr);
+    const targetMin = Number(targetMinStr);
+    if (Number.isNaN(targetHour) || Number.isNaN(targetMin)) return;
+
+    const currentMinutes = now.getHours() * 60 + now.getMinutes();
+    const targetMinutes = targetHour * 60 + targetMin;
+    if (currentMinutes < targetMinutes) return;
+    shouldRunNow = true;
+  }
+
+  if (!shouldRunNow) return;
 
   try {
     // 事前に全データを同期し、他 PC の閲覧履歴や既存の同期状態を取り込む

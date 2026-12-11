@@ -36,7 +36,8 @@
   "oauth2": {
     "client_id": "500878516924-6tumj8b4v7fn4g3nivulj3op0aitu1pv.apps.googleusercontent.com",
     "scopes": [
-      "https://www.googleapis.com/auth/drive.file"
+      "https://www.googleapis.com/auth/drive.file",
+      "https://www.googleapis.com/auth/calendar.readonly"
     ]
   }
 }

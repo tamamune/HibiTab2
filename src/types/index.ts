@@ -98,6 +98,18 @@ export interface ExtensionSettings {
   vipDomains: string[];
   /** 日報を PC ごとに別ファイル (YYYY-MM-DD_PC名.md) で保存する */
   reportSeparateByDevice: boolean;
+  /** Google カレンダーの最終予定終了時刻に合わせて自動保存する */
+  useCalendarAutoSyncTime: boolean;
+  /** 最終予定終了の何分前に自動保存するか */
+  calendarOffsetMinutes: number;
+}
+
+/** Google カレンダーから算出した自動保存スケジュール */
+export interface CalendarSyncSchedule {
+  targetTimeMs: number;
+  targetTimeText: string;
+  eventTitle: string;
+  eventEndText: string;
 }
 
 /** 開いているタブとアクティビティ情報を結合した表示用型 */
@@ -181,7 +193,8 @@ export type BackgroundMessage =
   | { type: 'FOCUS_TAB'; tabId: number; windowId: number }
   | { type: 'FETCH_OLLAMA_MODELS'; baseUrl?: string }
   | { type: 'GENERATE_OLLAMA_REFLECTION'; date: string }
-  | { type: 'RUN_AUTO_REPORT_NOW' };
+  | { type: 'RUN_AUTO_REPORT_NOW' }
+  | { type: 'GET_CALENDAR_SYNC_TIME'; interactive?: boolean };
 
 /** Service Worker からのレスポンス */
 export interface BackgroundResponse<T = unknown> {
